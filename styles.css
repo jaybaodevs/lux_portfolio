@@ -276,6 +276,16 @@ html[data-theme="dark"] .theme-moon{display:none}
 .showcase-row.reverse .showcase-visual{order:2}
 .showcase-row.reverse .showcase-copy{order:1}
 .showcase-visual{min-width:0;min-height:365px;position:relative;border:1px solid var(--border);background:linear-gradient(145deg,#f6efe8,#e5d5c7);overflow:hidden;border-radius:9px}
+.aporia-project{margin-top:clamp(38px,5.5vw,82px);padding-bottom:clamp(35px,5vw,75px);border-bottom:0}
+.aporia-preview{background:linear-gradient(145deg,#171613,#25211c);border-color:#665943}
+.aporia-preview .gallery-showcase-head{color:#d6bd8d}
+.aporia-preview .composite-footnote{color:#c7b797}
+.aporia-preview .composite-shot{border-color:#eee4d3}
+.aporia-preview .composite-stage.layout-five .composite-main{left:2%;top:1%;width:58%;z-index:6}
+.aporia-preview .composite-stage.layout-five .composite-upper{right:2%;top:10%;width:49%;z-index:7}
+.aporia-preview .composite-stage.layout-five .composite-lower{right:1%;bottom:8%;width:48%;z-index:3}
+.aporia-preview .composite-stage.layout-five .composite-accent{left:8%;bottom:5%;width:43%;z-index:4}
+.aporia-preview .composite-stage.layout-five .aporia-extra{left:31%;bottom:0;width:39%;z-index:5}
 .showcase-visual-label{position:absolute;left:23px;top:19px;z-index:6;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#795f4d}
 .showcase-copy{min-width:0}
 .showcase-copy h3{font-family:var(--sans);font-weight:850;font-size:clamp(45px,4.3vw,76px);letter-spacing:-.065em;line-height:1.07;margin:25px 0 8px}
@@ -411,6 +421,10 @@ body.recruiter-mode .pill-dark{background:var(--r-button);color:var(--r-button-t
 .recruiter-project{border:1px solid var(--r-line);background:var(--r-panel);display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);min-height:275px;gap:0}
 .recruiter-thumb{display:grid;place-items:center;background:var(--r-thumb);min-width:0;padding:24px;overflow:hidden;max-height:360px}
 .recruiter-thumb img{max-width:100%;width:100%;height:auto;max-height:300px;object-fit:contain;border:1px solid var(--r-line)}
+.recruiter-thumb.aporia-recruiter-thumb{background:#171613}
+.recruiter-thumb.aporia-recruiter-thumb img{width:100%;border-color:#665943}
+body.recruiter-mode .aporia-recruiter-tags{gap:6px;margin:-5px 0 20px}
+body.recruiter-mode .aporia-recruiter-tags span{background:var(--r-chip);border-color:var(--r-line);color:var(--r-text)}
 .recruiter-drip-thumb img{width:auto;max-height:265px}
 .recruiter-project-info{padding:25px 30px;min-width:0;display:flex;flex-direction:column}
 .recruiter-project-meta{border-bottom:1px solid var(--r-line);padding-bottom:10px;display:flex;justify-content:space-between;gap:12px}
@@ -572,6 +586,7 @@ html[data-theme="dark"] .gallery-showcase-head>span{color:#554537}
 .composite-showcase.gallery-yambiance{background:linear-gradient(145deg,#f8f3e9,#ebe2d3)}
 .composite-showcase.gallery-yamshore{background:linear-gradient(145deg,#fbf5eb,#e8ddcc)}
 .composite-showcase.gallery-hapag{background:linear-gradient(145deg,#f8f3e9,#eadfce)}
+.composite-showcase.aporia-preview{background:linear-gradient(145deg,#171613,#25211c);border-color:#665943}
 .composite-showcase .gallery-showcase-head{height:40px;min-height:40px;position:relative;z-index:6}
 .composite-showcase .brand-preview-logo{max-width:112px;max-height:35px;object-fit:contain}
 .composite-stage{isolation:isolate;position:relative;height:clamp(285px,27vw,385px);width:100%;margin:0 auto}
@@ -600,6 +615,8 @@ html[data-theme="dark"] .gallery-showcase-head>span{color:#554537}
 html[data-theme="dark"] .composite-showcase{background:linear-gradient(145deg,#eadfd2,#cfbeae);border-color:#8c7561}
 html[data-theme="dark"] .composite-showcase.gallery-nexacare{background:linear-gradient(145deg,#e9f0ef,#cbd7d4)}
 html[data-theme="dark"] .composite-showcase .gallery-showcase-head>span{color:#624a37}
+html[data-theme="dark"] .composite-showcase.aporia-preview{background:linear-gradient(145deg,#171613,#25211c);border-color:#665943}
+html[data-theme="dark"] .composite-showcase.aporia-preview .gallery-showcase-head>span{color:#d6bd8d}
 @media(max-width:1100px){
  .composite-stage{height:clamp(285px,36vw,390px)}
  .composite-feature .composite-stage{height:clamp(340px,45vw,445px)}
@@ -617,6 +634,11 @@ html[data-theme="dark"] .composite-showcase .gallery-showcase-head>span{color:#6
  .composite-stage.layout-three .composite-main{width:81%;top:24%}
  .composite-stage.layout-three .composite-upper{width:50%}
  .composite-stage.layout-three .composite-lower{width:49%;bottom:12%}
+ .aporia-preview .composite-stage.layout-five .composite-main{width:64%;top:1%;left:1%;z-index:6}
+ .aporia-preview .composite-stage.layout-five .composite-upper{width:53%;right:0;top:12%}
+ .aporia-preview .composite-stage.layout-five .composite-lower{width:50%;right:0;bottom:12%}
+ .aporia-preview .composite-stage.layout-five .composite-accent{width:46%;left:5%;bottom:9%}
+ .aporia-preview .composite-stage.layout-five .aporia-extra{width:40%;left:29%;bottom:1%}
  .composite-footnote{font-size:9px;align-items:flex-start;padding-top:3px}
  .composite-footnote span:first-child{max-width:64%}
  .editorial-feature .composite-feature{padding:17px 13px 15px}
@@ -864,7 +886,7 @@ body.recruiter-mode {
 @keyframes nav-dock-in{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 .floating-nav .primary-nav{position:relative;display:flex;flex-direction:row;align-items:center;gap:3px;min-width:0;max-width:min(720px,calc(100vw - 230px));margin:0;padding:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;background:transparent;border:0;box-shadow:none}
 .floating-nav .primary-nav::-webkit-scrollbar{display:none}
-.floating-nav .nav-indicator{position:absolute;z-index:0;top:50%;left:0;width:1px;height:30px;border-radius:999px;background:var(--dark);opacity:0;pointer-events:none;transform:translate3d(0,-50%,0) scaleX(0);transform-origin:left center;transition:transform 340ms cubic-bezier(.22,1,.36,1),opacity 140ms ease}
+.floating-nav .nav-indicator{position:absolute;z-index:0;top:50%;left:0;width:0;height:30px;border-radius:9999px;background:var(--dark);opacity:0;pointer-events:none;transform:translate3d(0,-50%,0);transition:transform 340ms cubic-bezier(.22,1,.36,1),width 340ms cubic-bezier(.22,1,.36,1),opacity 140ms ease}
 .floating-nav .nav-link{position:relative;z-index:1;display:inline-flex;flex:none;align-items:center;justify-content:center;min-height:38px;padding:0 16px;border-radius:999px;font-size:11px;font-weight:600;color:var(--ink-soft);white-space:nowrap;transition:color 180ms ease}
 .floating-nav .nav-link:hover{color:var(--ink)}
 .floating-nav .nav-link.active{background:transparent;color:#fffaf3}

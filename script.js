@@ -14,6 +14,19 @@ const projects = {
     ],
     url: 'https://solespace.shop/', urlLabel: 'Visit SoleSpace website'
   },
+  aporia: {
+    label: 'Full-stack web application · Philosophy library',
+    title: 'Aporia — The Pursuit of Understanding',
+    description: 'A responsive philosophy reading library for exploring thinkers, ideas, and significant works through carefully sourced editorial content. It pairs a classical reading-room aesthetic with searchable directories and a static public site generated from published Supabase content.',
+    details: [
+      ['Public collection','35 philosopher profiles, 30 philosophical ideas, and 30 works.'],
+      ['Publishing architecture','Published pages are statically generated from Supabase content. The public library is read-only and does not query Supabase at runtime.'],
+      ['Editorial workflow','An invite-only editor manages versioned content and draft artwork.'],
+      ['Interface','Keyboard-accessible filters, responsive navigation, reduced-motion support, and restrained animations.'],
+      ['Tech stack','React, TypeScript, CSS, Rollup, Node.js, Supabase, and Playwright.']
+    ],
+    url: 'https://aporia-read.vercel.app/library/', urlLabel: 'Open Aporia library'
+  },
   rider: {
     label: 'Manual QA · Logistics / Rider', title: 'Rider assignment not appearing',
     description: 'While testing the handoff between Dispatcher and Rider accounts, I found that a delivery could be assigned but would not appear in the Rider’s list.',
@@ -100,8 +113,11 @@ function updateNavIndicator() {
   indicatorFrame = requestAnimationFrame(() => {
     const activeLink = q('.nav-link.active',primaryNav);
     if (!activeLink || !navIndicator) return;
-    const x = activeLink.offsetLeft;
-    navIndicator.style.transform = `translate3d(${x}px,-50%,0) scaleX(${activeLink.offsetWidth})`;
+    const isEdgeLink = activeLink === links[0] || activeLink === links[links.length-1];
+    const inset = isEdgeLink ? 6 : 0;
+    const x = activeLink.offsetLeft + inset;
+    navIndicator.style.width = `${activeLink.offsetWidth-inset*2}px`;
+    navIndicator.style.transform = `translate3d(${x}px,-50%,0)`;
     navIndicator.style.opacity = '1';
   });
 }
@@ -388,7 +404,8 @@ const allowedImageFiles=new Set([
  'drip_logo.webp','drip_login.webp','drip_home.webp',
  'yambiance.webp','yambiance_rooms.webp','yambiance_gallery.webp','yambiance_contact.webp','yambiance_logo.webp',
  'yamshore.webp','yamshore_rooms.webp','yamshore_gallery.webp','yamshore_contact.webp','yamshore_logo.webp',
- 'hapag.webp','hapag_dish.webp','hapag_contact.webp','hapag_logo.webp'
+ 'hapag.webp','hapag_dish.webp','hapag_contact.webp','hapag_logo.webp',
+ 'aporia-hero.png','aporia-ideas.png','aporia-library.png','aporia-philosopers.png','aporia-philosoper_profile.png'
 ]);
 function openProjectScreenshot(button){
  const file=button.dataset.viewImage;
