@@ -87,18 +87,180 @@ const sectionToNav = {
   experience:'experience',more:'experience',about:'about',contact:'contact'
 };
 const links = qa('.nav-link');
-const observer = new IntersectionObserver(entries => {
-  const visible = entries.filter(item => item.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
-  if (!visible.length) return;
-  const navTarget = sectionToNav[visible[0].target.id];
+const primaryNav = q('#primary-nav');
+const navIndicator = q('.nav-indicator',primaryNav);
+const sections = Object.keys(sectionToNav)
+  .map(id => ({id,element:document.getElementById(id),navTarget:sectionToNav[id]}))
+  .filter(section => section.element)
+  .sort((a,b) => a.element.compareDocumentPosition(b.element) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+const initialNavTarget = sectionToNav[location.hash.slice(1)] || 'home';
+let indicatorFrame = 0;
+function updateNavIndicator() {
+  cancelAnimationFrame(indicatorFrame);
+  indicatorFrame = requestAnimationFrame(() => {
+    const activeLink = q('.nav-link.active',primaryNav);
+    if (!activeLink || !navIndicator) return;
+    const x = activeLink.offsetLeft;
+    navIndicator.style.transform = `translate3d(${x}px,-50%,0) scaleX(${activeLink.offsetWidth})`;
+    navIndicator.style.opacity = '1';
+  });
+}
+function setActiveNavLink(target) {
+  const activeLink = links.find(link => link.getAttribute('href') === `#${target}`);
+  if (!activeLink) return;
+  const changed = !activeLink.classList.contains('active');
   links.forEach(link => {
-    const active = link.getAttribute('href') === `#${navTarget}`;
+    const active = link === activeLink;
     link.classList.toggle('active',active);
     if (active) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
   });
-},{rootMargin:'-20% 0px -50% 0px',threshold:0});
-Object.keys(sectionToNav).forEach(id=> { const element=document.getElementById(id); if(element) observer.observe(element); });
+  if (changed) updateNavIndicator();
+}
+setActiveNavLink(initialNavTarget);
+const navigationState = NavigationState.createNavigationState(initialNavTarget,setActiveNavLink);
+let navigationOperation = null;
+let scrollFrame = 0;
+let lastScrollY = window.scrollY;
+let scrollDirection = 1;
+const hysteresisPx = 18;
+
+function getScrollSpyTarget() {
+  const positions=sections.map(section=>({navTarget:section.navTarget,top:section.element.getBoundingClientRect().top}));
+  return NavigationState.resolveActiveTarget(positions,{
+    scrollY:window.scrollY,
+    maxScroll:Math.max(0,document.documentElement.scrollHeight-window.innerHeight),
+    viewportHeight:window.innerHeight,
+    direction:scrollDirection,
+    hysteresisPx
+  }) || 'home';
+}
+function scheduleScrollSpy() {
+  if (navigationOperation || scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = 0;
+    navigationState.observe(getScrollSpyTarget());
+  });
+}
+function expectedScrollY(section) {
+  const style = getComputedStyle(document.documentElement);
+  const padding = parseFloat(style.scrollPaddingTop) || 0;
+  const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+  const desired = section.getBoundingClientRect().top+window.scrollY-padding-margin;
+  return Math.max(0,Math.min(desired,document.documentElement.scrollHeight-window.innerHeight));
+}
+function stopNavigationMonitor(operation) {
+  if (operation.frame) cancelAnimationFrame(operation.frame);
+}
+function finishNavigation(operation) {
+  if (navigationOperation !== operation) return;
+  navigationOperation = null;
+  stopNavigationMonitor(operation);
+  navigationState.complete(operation.id);
+}
+function interruptNavigation() {
+  if (!navigationOperation) return;
+  const operation = navigationOperation;
+  navigationOperation = null;
+  stopNavigationMonitor(operation);
+  navigationState.interrupt(getScrollSpyTarget());
+  scheduleScrollSpy();
+}
+function monitorNavigation(operation) {
+  if (navigationOperation !== operation) return;
+  const y = window.scrollY;
+  if (Math.abs(y-operation.previousY)<.5) operation.stableFrames++;
+  else {
+    operation.stableFrames=0;
+    operation.scrollEnded=false;
+  }
+  operation.previousY=y;
+  const atDestination = Math.abs(y-expectedScrollY(operation.section))<3;
+  if (atDestination && operation.stableFrames>=2) {
+    finishNavigation(operation);
+    return;
+  }
+  if (operation.scrollEnded && operation.stableFrames>=3) {
+    if (getScrollSpyTarget()===operation.navTarget) finishNavigation(operation);
+    else interruptNavigation();
+    return;
+  }
+  if (performance.now()-operation.startedAt>12000) {
+    interruptNavigation();
+    return;
+  }
+  operation.frame=requestAnimationFrame(()=>monitorNavigation(operation));
+}
+function beginNavigation(sectionId,navTarget) {
+  const section=document.getElementById(sectionId);
+  if (!section || !navTarget) return;
+  if (navigationOperation) stopNavigationMonitor(navigationOperation);
+  const id=navigationState.select(navTarget);
+  const operation={
+    id,section,sectionId,navTarget,startedAt:performance.now(),previousY:window.scrollY,
+    stableFrames:0,scrollEnded:false,frame:0
+  };
+  navigationOperation=operation;
+  operation.frame=requestAnimationFrame(()=>monitorNavigation(operation));
+}
+links.forEach(link => link.addEventListener('click',event => {
+  if (event.button>0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const sectionId=link.hash.slice(1);
+  const navTarget=sectionToNav[sectionId];
+  if (navTarget) beginNavigation(sectionId,navTarget);
+}));
+window.addEventListener('scroll',() => {
+  const currentY=window.scrollY;
+  if (Math.abs(currentY-lastScrollY)>.5) scrollDirection=currentY>lastScrollY?1:-1;
+  lastScrollY=currentY;
+  scheduleScrollSpy();
+},{passive:true});
+window.addEventListener('scrollend',event => {
+  if (navigationOperation && event.timeStamp<navigationOperation.startedAt) return;
+  if (navigationOperation) {
+    navigationOperation.scrollEnded=true;
+    if (!navigationOperation.frame) navigationOperation.frame=requestAnimationFrame(()=>monitorNavigation(navigationOperation));
+  } else {
+    scheduleScrollSpy();
+  }
+});
+window.addEventListener('hashchange',() => {
+  const sectionId=location.hash.slice(1);
+  const navTarget=sectionToNav[sectionId];
+  if (!navTarget) {
+    interruptNavigation();
+    return;
+  }
+  if (navTarget && navigationOperation?.sectionId===sectionId) return;
+  const section=document.getElementById(sectionId);
+  if (navigationState.active===navTarget && section && Math.abs(window.scrollY-expectedScrollY(section))<3) return;
+  beginNavigation(sectionId,navTarget);
+});
+window.addEventListener('wheel',interruptNavigation,{passive:true,capture:true});
+window.addEventListener('touchstart',event => {
+  if (event.target.closest?.('#primary-nav .nav-link')) return;
+  interruptNavigation();
+},{passive:true,capture:true});
+window.addEventListener('pointerdown',event => {
+  const root=document.documentElement;
+  if (event.target.closest?.('#primary-nav .nav-link')) return;
+  if (event.clientX>=root.clientWidth || event.clientY>=root.clientHeight) interruptNavigation();
+},{passive:true,capture:true});
+window.addEventListener('keydown',event => {
+  const scrollingKeys=['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' ' ,'Spacebar'];
+  if (!scrollingKeys.includes(event.key)) return;
+  if (event.target.closest?.('input,textarea,select,[contenteditable="true"],button')) return;
+  interruptNavigation();
+},true);
+if ('ResizeObserver' in window) {
+  const navResizeObserver = new ResizeObserver(updateNavIndicator);
+  navResizeObserver.observe(primaryNav);
+  links.forEach(link => navResizeObserver.observe(link));
+}
+window.addEventListener('resize',() => {updateNavIndicator();scheduleScrollSpy();},{passive:true});
+if (document.fonts?.ready) document.fonts.ready.then(() => {updateNavIndicator();scheduleScrollSpy();});
+requestAnimationFrame(updateNavIndicator);
+scheduleScrollSpy();
 
 const dialog=q('#project-dialog');
 const dialogHeading=q('#dialog-heading');

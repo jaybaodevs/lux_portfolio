@@ -11,6 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
   <script>try { const theme=localStorage.getItem('jp-theme-v9'); document.documentElement.dataset.theme=theme==='dark'||(theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'; } catch(e) { if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme='dark'; }</script>
+  <script defer src="nav-state.js"></script>
   <script defer src="script.js"></script>
   <title>John Paul Yambao — IT Portfolio</title>
 </head>
@@ -89,7 +90,8 @@
 
   <div class="floating-nav">
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-      <a class="nav-link active" href="#home">Home</a>
+      <span class="nav-indicator" aria-hidden="true"></span>
+      <a class="nav-link active" href="#home" aria-current="location">Home</a>
       <a class="nav-link" href="#work">Work</a>
       <a class="nav-link" href="#skills">Skills</a>
       <a class="nav-link" href="#experience">Experience</a>
