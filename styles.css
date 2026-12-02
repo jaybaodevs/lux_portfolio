@@ -277,9 +277,7 @@ html[data-theme="dark"] .theme-moon{display:none}
 .showcase-row.reverse .showcase-copy{order:1}
 .showcase-visual{min-width:0;min-height:365px;position:relative;border:1px solid var(--border);background:linear-gradient(145deg,#f6efe8,#e5d5c7);overflow:hidden;border-radius:9px}
 .aporia-project{margin-top:clamp(38px,5.5vw,82px);padding-bottom:clamp(35px,5vw,75px);border-bottom:0}
-.aporia-preview{background:linear-gradient(145deg,#171613,#25211c);border-color:#665943}
-.aporia-preview .gallery-showcase-head{color:#d6bd8d}
-.aporia-preview .composite-footnote{color:#c7b797}
+.aporia-preview .gallery-showcase-head{color:#785c47}
 .aporia-preview .composite-shot{border-color:#eee4d3}
 .aporia-preview .composite-stage.layout-five .composite-main{left:2%;top:1%;width:58%;z-index:6}
 .aporia-preview .composite-stage.layout-five .composite-upper{right:2%;top:10%;width:49%;z-index:7}
@@ -586,7 +584,6 @@ html[data-theme="dark"] .gallery-showcase-head>span{color:#554537}
 .composite-showcase.gallery-yambiance{background:linear-gradient(145deg,#f8f3e9,#ebe2d3)}
 .composite-showcase.gallery-yamshore{background:linear-gradient(145deg,#fbf5eb,#e8ddcc)}
 .composite-showcase.gallery-hapag{background:linear-gradient(145deg,#f8f3e9,#eadfce)}
-.composite-showcase.aporia-preview{background:linear-gradient(145deg,#171613,#25211c);border-color:#665943}
 .composite-showcase .gallery-showcase-head{height:40px;min-height:40px;position:relative;z-index:6}
 .composite-showcase .brand-preview-logo{max-width:112px;max-height:35px;object-fit:contain}
 .composite-stage{isolation:isolate;position:relative;height:clamp(285px,27vw,385px);width:100%;margin:0 auto}
@@ -615,8 +612,6 @@ html[data-theme="dark"] .gallery-showcase-head>span{color:#554537}
 html[data-theme="dark"] .composite-showcase{background:linear-gradient(145deg,#eadfd2,#cfbeae);border-color:#8c7561}
 html[data-theme="dark"] .composite-showcase.gallery-nexacare{background:linear-gradient(145deg,#e9f0ef,#cbd7d4)}
 html[data-theme="dark"] .composite-showcase .gallery-showcase-head>span{color:#624a37}
-html[data-theme="dark"] .composite-showcase.aporia-preview{background:linear-gradient(145deg,#171613,#25211c);border-color:#665943}
-html[data-theme="dark"] .composite-showcase.aporia-preview .gallery-showcase-head>span{color:#d6bd8d}
 @media(max-width:1100px){
  .composite-stage{height:clamp(285px,36vw,390px)}
  .composite-feature .composite-stage{height:clamp(340px,45vw,445px)}
